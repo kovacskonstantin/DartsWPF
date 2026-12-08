@@ -63,7 +63,7 @@ namespace DartsWPF
             if(datGrid.SelectedItem is Player)
             {
                 Player p = datGrid.SelectedItem as Player;
-                kep.Source = new BitmapImage(new Uri(p.profile_url));
+                kep.Source = new BitmapImage(new Uri(p.image_url));
                 nev.Content = p.name;
             }
         }
