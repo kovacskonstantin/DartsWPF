@@ -16,6 +16,12 @@
         <StackPanel Grid.Column="0">
             <Image x:Name="kep" Height="200" Width="200"/>
             <Label x:Name="nev" />
+
+
+            <Label Content="Wb címek:"/>
+            <TextBox x:Name="gyozelmek"/>
+            <Button Content="Saját magam hozzáadása" Click="hozzaadas"></Button>
+            <Button Content="Törlés" Click="torles" ></Button>
         </StackPanel>
     </Grid>
 </Window>

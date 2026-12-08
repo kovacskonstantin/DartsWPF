@@ -67,5 +67,35 @@ namespace DartsWPF
                 nev.Content = p.name;
             }
         }
+
+        private async void hozzaadas(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Player player = new Player(-1, "Kovács Konstantin", "2007-11-30", 100, "https://hu.wikipedia.org/wiki/G%C3%A1sp%C3%A1r_Gy%C5%91z%C5%91", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc5NQKq7grxnlhIb_pjNeTz4yTNeRyMQ2Nd2pBS_d2KAScico7h6xFkpTN&s=10");
+                var t = await client.PostAsJsonAsync(url, player);
+                LoadPlayers();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"{ex.Message}");
+            }
+        }
+
+        private async void torles(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (datGrid.SelectedItem is Player)
+                {
+                    Player player = datGrid.SelectedItem as Player;
+                    var t = await client.DeleteAsync(url + $"/id={player.id}");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }
