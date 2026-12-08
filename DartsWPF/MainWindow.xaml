@@ -7,6 +7,15 @@
         mc:Ignorable="d"
         Title="Darts" Height="450" Width="800">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
+        <DataGrid Grid.Column="1" x:Name="datGrid" SelectionChanged="kivalasztas"></DataGrid>
+        <StackPanel Grid.Column="0">
+            <Image x:Name="kep" Height="200" Width="200"/>
+            <Label x:Name="nev" />
+        </StackPanel>
     </Grid>
 </Window>
