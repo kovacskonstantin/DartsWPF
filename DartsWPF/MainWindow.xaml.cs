@@ -65,6 +65,7 @@ namespace DartsWPF
                 Player p = datGrid.SelectedItem as Player;
                 kep.Source = new BitmapImage(new Uri(p.image_url));
                 nev.Content = p.name;
+                gyozelmek.Text = p.world_ch_won.ToString();
             }
         }
 
@@ -91,6 +92,43 @@ namespace DartsWPF
                     Player player = datGrid.SelectedItem as Player;
                     var t = await client.DeleteAsync(url + $"/id={player.id}");
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+
+        private async void modositas(object sender, RoutedEventArgs e)
+        {
+            if (datGrid.SelectedItem is not Player kivalasztott)
+            {
+                MessageBox.Show("Nincs kiválasztva játékos!");
+                return;
+            }
+
+            if (!int.TryParse(gyozelmek.Text, out int ujGyozelmek) || ujGyozelmek < 0)
+            {
+                MessageBox.Show("Érvényes, nem negatív egész számot adj meg!");
+                return;
+            }
+
+            try
+            {
+                Player modositott = new Player(
+                    kivalasztott.id,
+                    kivalasztott.name,
+                    kivalasztott.birth_date,
+                    ujGyozelmek,
+                    kivalasztott.profile_url,
+                    kivalasztott.image_url
+                );
+
+                var response = await client.PutAsJsonAsync($"{url}/{kivalasztott.id}", modositott);
+                response.EnsureSuccessStatusCode();
+
+                LoadPlayers();
             }
             catch (Exception ex)
             {

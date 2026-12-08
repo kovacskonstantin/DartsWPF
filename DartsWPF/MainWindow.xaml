@@ -22,6 +22,7 @@
             <TextBox x:Name="gyozelmek"/>
             <Button Content="Saját magam hozzáadása" Click="hozzaadas"></Button>
             <Button Content="Törlés" Click="torles" ></Button>
+            <Button Content="Módosítás" Click="modositas" />
         </StackPanel>
     </Grid>
 </Window>
